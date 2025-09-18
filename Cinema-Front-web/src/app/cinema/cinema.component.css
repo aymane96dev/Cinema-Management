@@ -1,0 +1,11 @@
+.margina-top{
+  margin-top: 30px;
+}
+.clickable{
+    cursor: pointer;
+}
+
+.ticket{
+  margin: 5px;
+  width: 45px;
+}

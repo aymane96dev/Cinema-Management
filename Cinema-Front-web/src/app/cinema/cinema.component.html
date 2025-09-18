@@ -1,0 +1,68 @@
+<div class="container ">
+   <div class="row ">
+       <div class="col-md-3 margina-top">
+          <ul *ngIf="villes" class="list-group" >
+             <li [ngClass]="ville==currentVille?'active':''" class="list-group-item clickable" *ngFor="let ville of villes._embedded.villes" (click)="onGetCinemas(ville)">
+                {{ ville.nom }}
+             </li>
+          </ul>
+       </div>
+       <div class="col-md-9 margina-top">
+          <div class="card ">
+            <div class="card-header">
+               Liste des cinémas
+            </div> 
+            <div class="card-body">
+               <ul *ngIf="cinemas" class="nav nav-pills">
+                  <li class="nav-item nav-link clickable" *ngFor="let cinema of cinemas._embedded.cinemas" (click)="onGetSalles(cinema)" [ngClass]="curretCinema==cinema?'active text-white':''">
+                     <a >{{ cinema.nom}}</a>
+                  </li>  
+               </ul>
+               <div class="row mt-3" *ngIf="salles">
+                  <div *ngFor="let salle of salles._embedded.salles" class="card col-md-6">
+                         <div class="card-header">{{ salle.nom }}</div>
+                         <div class="card-body" *ngIf="salle.projections">
+                           <div class="row">
+                              <div class="col-md-4">
+                                 <img width="110" height="150" src="{{ cinemaService.host+'/listFilms/'+salle.projections._embedded.projections[0].film.id}}">  
+                              </div>
+                              <div class="col-md-8">
+                                 <ul class="list-group">
+                                    <li class="list-group-item">Séances :</li>
+                                    <li [ngClass]="p==currentProjection?'active':''" (click)="onGetTicketsPlaces(p)" *ngFor="let p of salle.projections._embedded.projections" class="list-group-item clickable">
+                                        {{p.seance.heureDebut }} => Prix :{{ p.prix|number:'0.00' }} DH 
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                           <div *ngIf="currentProjection">
+                                 <div *ngIf="currentProjection.salle.id==salle.id">
+
+                                    <div class="row mt-4" *ngIf="currentProjection.tickets">
+                                       <button class="{{ getTicketClass(ticket) }}" (click)="onSelectTicket(ticket)" [disabled]="ticket.reserve" *ngFor="let ticket of currentProjection.tickets._embedded.tickets">
+                                          {{ ticket.place.numero }}
+                                       </button>
+                                    </div>
+                                    <div class="mt-2" *ngIf="selectedTickets.length>0">
+                                       <form #f="ngForm" (ngSubmit)="onPayTickets(f.value)">
+                                          <div class="form-group">
+                                             <label for="nom">Nom Client :</label>
+                                             <input type="text" class="form-control" name="nomClient" id="nom" ngModel>
+                                          </div>
+                                          <div class="form-group">
+                                             <label for="code">Code Payement :</label>
+                                             <input type="text" class="form-control" name="codePayement" id="code" ngModel>
+                                          </div>
+                                          <button type="submit" class="btn btn-success">Payer</button>  
+                                       </form>
+                                    </div>
+                                 </div>
+                           </div> 
+                         </div> 
+                  </div>
+               </div>
+            </div>
+          </div>
+       </div>
+   </div>
+</div>
