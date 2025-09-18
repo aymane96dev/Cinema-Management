@@ -121,6 +121,17 @@ The application enables users to **browse movies, buy tickets, and view availabl
 ---
 
 
+## 📂 Project Structure
+
+- **cinema/** → Spring Boot application (APIs, MySQL integration)  
+- **Ciname-Front-web/** → Angular application (UI, consumes backend APIs)  
+- **images/** → Screenshots and images for project data
+- **Diag_Gestion_de_cinema.vpd.pdf/** → Diagram Class to present the architecture project 
+
+
+---
+
+
 ## 📌 Future Improvements
 
 - Authentication system (Admin vs Customer roles).
